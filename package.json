@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "pnpm --filter letizia dev",
     "build": "pnpm --filter letizia build",
+    "budget": "node vendor/scripts/budget.mjs --dist site/dist",
     "preview": "pnpm --filter letizia preview",
     "check": "pnpm -r --if-present check",
     "test": "pnpm -r --if-present test",
