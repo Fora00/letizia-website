@@ -1,28 +1,19 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
 node_modules/
+dist/
+.astro/
+.output/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
-.env
-
-
-# macOS-specific files
 .DS_Store
+*.log
 
-# vscode 
+# Secrets: only the .env.example template is committed.
+.env
+.env.*
+!.env.example
+
 .vscode/
-
-
-# claude stuff
+.idea/
 .claude/
+
+# Project notes about the client: local only, never in the public repo.
+/plan/

@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import Seo from '@factory/common/components/Seo.astro';
+import JsonLd from '@factory/common/components/JsonLd.astro';
+import ThemeScript from '@factory/common/theme/ThemeScript.astro';
+import {
+  baseGraph, breadcrumbsLd, graph, ids, localBusinessLd, withLocalBusiness, type JsonLdNode,
+} from '@factory/common';
+import Navbar from '../components/v5/Navbar.astro';
+import Footer from '../components/v5/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import { site } from '../site.config';
+import { social } from '../constants/socials';
+import { locations } from '../constants/locations';
+import { ogPages } from '../data/og-pages';
+import { alternates, i18n, parsePath, useTranslations, type Lang } from '../i18n/utils';
+import { isDemo, url } from '../lib/path';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Root-relative path of a 1200x630 share image; defaults to this page's OG card. */
+  image?: string;
+  noindex?: boolean;
+  lang?: string;
+}
+
+const { title, description, image, noindex = false, lang = 'it' } = Astro.props;
+
+const { route } = parsePath(Astro.url.pathname);
+const t = useTranslations(lang as Lang);
+const metaDescription = description ?? t('meta.default_description');
+
+// Per-page OG card generated at build time (see pages/og/[slug].png.ts); an
+// explicit `image` wins, a page without a card gets site.defaultImage. The
+// path goes through url() so it carries the preview's base path.
+const localized = i18n.localizePath(route, lang);
+const ogSlug = localized.split('/').filter(Boolean).join('-') || 'home';
+const imagePath = image ?? (ogSlug in ogPages ? `/og/${ogSlug}.png` : undefined);
+const ogImage = imagePath
+  ? { src: url(imagePath), alt: `${title} — Letizia Mancini`, width: 1200, height: 630 }
+  : site.defaultImage && { ...site.defaultImage, src: url(site.defaultImage.src) };
+
+// Breadcrumbs: home, then one crumb per segment of the language-neutral route.
+// Paths through url() so a preview under a base path points at real pages.
+const crumbLabels: Record<string, string> = {
+  'chi-sono': t('meta.breadcrumb.chi_sono'),
+  'cosa-offro': t('meta.breadcrumb.cosa_offro'),
+  'contatti': t('meta.breadcrumb.contatti'),
+  'dicono-di-me': t('meta.breadcrumb.dicono_di_me'),
+  'newsletter': t('meta.breadcrumb.newsletter'),
+  'privacy': t('meta.breadcrumb.privacy'),
+};
+const segments = route.split('/').filter(Boolean);
+const breadcrumbs = segments.length > 0 && breadcrumbsLd(site, [
+  { name: 'Home', path: url(i18n.localizePath('/', lang)) },
+  ...segments.map((seg, i) => ({
+    name: crumbLabels[seg] ?? seg,
+    path: url(i18n.localizePath(`/${segments.slice(0, i + 1).join('/')}/`, lang)),
+  })),
+]);
+
+const sameAs = [social.instagram, social.facebook, social.linkedin];
+
+// The business is the site's organisation (one @id, see @factory/common);
+// Letizia is a Person who runs it. Person is site-level until a second site
+// is about one practitioner (CONVENTIONS rule of two).
+const business = localBusinessLd(site, {
+  description: t('meta.business_description'),
+  address: locations.map((l) => ({
+    streetAddress: l.street,
+    addressLocality: l.city,
+    postalCode: l.postalCode,
+    addressRegion: l.region,
+    addressCountry: 'IT',
+  })),
+  hasMap: social.maps,
+  areaServed: [...locations.map((l) => l.city), 'Trentino-Alto Adige', t('meta.area_online')],
+  serviceType: t.group('meta.service_types').map((k: { name: string }) => k.name),
+  email: social.mail,
+  priceRange: '€€',
+});
+
+const person: JsonLdNode = {
+  '@type': 'Person',
+  '@id': `${site.siteUrl}/#person`,
+  name: 'Letizia Mancini',
+  jobTitle: t('meta.job_title'),
+  url: `${site.siteUrl}/`,
+  email: social.mail,
+  worksFor: { '@id': ids.organization(site) },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Università degli Studi di Roma "Foro Italico"' },
+  ],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: t('meta.degree_motor_sciences'), educationalLevel: t('meta.degree_level_bachelor') },
+    { '@type': 'EducationalOccupationalCredential', name: 'European Master of Science in Health and Physical Activity', educationalLevel: t('meta.degree_level_master') },
+    { '@type': 'EducationalOccupationalCredential', name: t('meta.credential_hypopressive') },
+    { '@type': 'EducationalOccupationalCredential', name: t('meta.credential_predictive') },
+  ],
+  knowsAbout: t.group('meta.knows_about').map((k: { name: string }) => k.name),
+  sameAs,
+};
+
+const jsonLd = graph(...withLocalBusiness(baseGraph(site, lang), business), person, breadcrumbs);
+---
+
+
+<!doctype html>
+<html lang={lang} class="v5 scroll-smooth">
+  <head>
+    <ThemeScript default="system" storageKey="theme" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Seo
+      site={site}
+      title={title}
+      description={metaDescription}
+      image={ogImage}
+      alternates={alternates(route)}
+      locale={lang === 'en' ? 'en-GB' : 'it-IT'}
+      noindex={noindex || isDemo}
+    />
+    <JsonLd data={jsonLd} />
+    <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+    <link rel="dns-prefetch" href="https://calendly.com" />
+    <link rel="dns-prefetch" href="https://tally.so" />
+    <link rel="dns-prefetch" href="https://tadamove.substack.com" />
+    {!isDemo && <link rel="sitemap" href={url('/sitemap-index.xml')} />}
+    <link rel="alternate" type="application/rss+xml" title="Letizia Mancini — Newsletter" href={url('/rss.xml')} />
+    {import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN && (
+      <script defer data-domain={import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.tagged-events.outbound-links.js" is:inline></script>
+    )}
+    <slot name="head" />
+  </head>
+  <body class="font-body text-navy bg-page dark:bg-navy-dark dark:text-text-dark min-h-screen flex flex-col transition-colors duration-200">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-100 focus:bg-accent focus:text-navy focus:px-4 focus:py-2 focus:rounded-lg">
+      {t('layout.skip_to_content')}
+    </a>
+    <Navbar />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        }),
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+      const btt = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        if (btt) btt.style.display = window.scrollY > 400 ? 'flex' : 'none';
+      }, { passive: true });
+      btt?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+    <CookieBanner />
+    <button
+      id="back-to-top"
+      class="fixed bottom-8 left-5 z-40 w-10 h-10 bg-accent dark:bg-accent-dark text-navy dark:text-navy rounded-full shadow-lg hover:opacity-90 transition-opacity items-center justify-center"
+      style="display: none"
+      aria-label={t('layout.back_to_top')}
+    >
+      <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+  </body>
+</html>

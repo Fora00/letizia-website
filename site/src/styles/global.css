@@ -1,0 +1,118 @@
+/*
+ * Letizia Mancini — brand tokens on top of @factory/design-system.
+ *
+ * Order is load-bearing (CONVENTIONS → Tokens): the design system declares its
+ * primitives and roles, then this file overrides them. No `@source` line here —
+ * theme.css carries it.
+ *
+ * Brand colour guide: Verde pastello / Blu scuro / Avorio / Terracotta.
+ * Contrast (WCAG AA, pa11y-gated in light AND dark): pure terracotta is only
+ * 2.2:1 on avorio, so text uses terracotta-deep (≥ 4.6:1 on avorio and verde).
+ */
+@import "@factory/design-system/theme.css";
+@import "@factory/design-system/base.css";
+@import "@fontsource-variable/raleway";
+
+/* Dark mode follows the design system's attribute, not a class: the head
+   script in LayoutV5 always sets data-theme (stored choice, else the system),
+   so `dark:` utilities and the semantic roles below switch together. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── 1. Primitives: the ONLY place raw colours live ───────────────────── */
+@theme {
+  --color-brand-verde: #b7cdb7;
+  --color-brand-blu: #000a2d;
+  --color-brand-avorio: #fffff0;
+  --color-brand-terracotta: #dc9d8b;
+  --color-brand-terracotta-deep: #833d2a;
+
+  /* The design system's neutral ramp, from avorio (50) to blu scuro (950). */
+  --color-brand-50: var(--color-brand-avorio);
+  --color-brand-100: color-mix(in srgb, var(--color-brand-blu) 5%, var(--color-brand-avorio));
+  --color-brand-200: color-mix(in srgb, var(--color-brand-blu) 12%, var(--color-brand-avorio));
+  --color-brand-300: color-mix(in srgb, var(--color-brand-blu) 22%, var(--color-brand-avorio));
+  --color-brand-400: color-mix(in srgb, var(--color-brand-blu) 38%, var(--color-brand-avorio));
+  --color-brand-500: color-mix(in srgb, var(--color-brand-blu) 52%, var(--color-brand-avorio));
+  --color-brand-600: color-mix(in srgb, var(--color-brand-blu) 65%, var(--color-brand-avorio));
+  --color-brand-700: color-mix(in srgb, var(--color-brand-blu) 76%, var(--color-brand-avorio));
+  --color-brand-800: color-mix(in srgb, var(--color-brand-blu) 86%, white);
+  --color-brand-900: color-mix(in srgb, var(--color-brand-blu) 92%, white);
+  --color-brand-950: var(--color-brand-blu);
+
+  /* Fonts: one family. To give titles their own face, change only --font-heading. */
+  --font-body: "Raleway Variable", sans-serif;
+  --font-heading: var(--font-body);
+  --font-display: var(--font-heading);
+
+  /* Site utilities that are not design-system roles. The `dark:` pairs are kept
+     as they were, so the page markup did not have to change in the port. */
+  --color-page: var(--color-brand-avorio); /* bg-page: page + cards */
+  --color-navy: var(--color-brand-blu); /* text-navy, bg-navy: header, footer, CTA band */
+  --color-sage: var(--color-brand-verde);
+  --color-sage-light: var(--color-brand-verde); /* bg-sage-light: tinted sections */
+  --color-accent-text: var(--color-brand-terracotta-deep); /* readable terracotta */
+  --color-navy-dark: var(--color-brand-blu);
+  --color-surface-dark: var(--color-brand-900);
+  --color-sage-dark: color-mix(in srgb, var(--color-brand-verde) 22%, var(--color-brand-blu));
+  --color-text-dark: var(--color-brand-avorio);
+  --color-accent-dark: var(--color-brand-terracotta);
+}
+
+/* ── 2. Semantic roles, three blocks like theme.css ───────────────────── */
+/* `bg-accent` is a terracotta FILL with navy text in both modes (badges,
+   buttons, rings), so the accent role is terracotta and its contrast is navy. */
+@layer base {
+  :root {
+    --surface: var(--color-brand-avorio);
+    --ink: var(--color-brand-blu);
+    --accent: var(--color-brand-terracotta);
+    --accent-hover: var(--color-brand-terracotta-deep);
+    --accent-contrast: var(--color-brand-blu);
+    --focus: var(--color-brand-terracotta);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: var(--color-brand-blu);
+      --ink: var(--color-brand-avorio);
+      --accent: var(--color-brand-terracotta);
+      --accent-hover: var(--color-brand-terracotta);
+      --accent-contrast: var(--color-brand-blu);
+      --focus: var(--color-brand-terracotta);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --surface: var(--color-brand-blu);
+    --ink: var(--color-brand-avorio);
+    --accent: var(--color-brand-terracotta);
+    --accent-hover: var(--color-brand-terracotta);
+    --accent-contrast: var(--color-brand-blu);
+    --focus: var(--color-brand-terracotta);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

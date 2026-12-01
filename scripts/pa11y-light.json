@@ -1,5 +1,0 @@
-{
-  "defaults": {
-    "chromeLaunchConfig": { "args": ["--no-sandbox", "--blink-settings=preferredColorScheme=1"] }
-  }
-}

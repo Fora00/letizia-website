@@ -1,29 +1,24 @@
 {
-  "name": "website",
+  "name": "letizia-project",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20.12"
+  },
   "scripts": {
-    "dev": "astro dev --host",
-    "build": "astro build",
-    "check": "astro check",
-    "preview": "astro preview",
-    "astro": "astro",
-    "fetch-posts": "node scripts/fetch-posts.mjs",
+    "dev": "pnpm --filter letizia dev",
+    "build": "pnpm --filter letizia build",
+    "preview": "pnpm --filter letizia preview",
+    "check": "pnpm -r --if-present check",
+    "test": "pnpm -r --if-present test",
+    "a11y": "node vendor/scripts/a11y.mjs --package letizia --dist site/dist",
+    "fetch-posts": "pnpm --filter letizia fetch-posts",
+    "vendor:check": "node vendor/scripts/vendor-check.mjs",
     "prepare": "git config core.hooksPath .githooks || true"
   },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
-    "@fontsource-variable/raleway": "^5.3.0",
-    "@fontsource/raleway": "^5.3.0",
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.15",
-    "tailwindcss": "^4.1.18"
-  },
   "devDependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@resvg/resvg-js": "^2.6.2",
-    "pa11y-ci": "^5.0.0",
-    "satori": "^0.26.0",
-    "typescript": "^5.9.3"
+    "astro": "^7.4.13",
+    "typescript": "^7.0.2"
   }
 }

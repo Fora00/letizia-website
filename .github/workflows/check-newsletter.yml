@@ -18,13 +18,13 @@ jobs:
 
       - name: Fetch latest posts
         id: fetch
-        run: node scripts/fetch-posts.mjs
+        run: node site/scripts/fetch-posts.mjs
         continue-on-error: true
 
       - name: Check for changes
         id: diff
         run: |
-          if git diff --quiet src/data/newsletter-posts.json; then
+          if git diff --quiet site/src/data/newsletter-posts.json; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
@@ -35,6 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/newsletter-posts.json
+          git add site/src/data/newsletter-posts.json
           git commit -m "chore: update newsletter posts"
           git push

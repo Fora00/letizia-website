@@ -1,0 +1,24 @@
+---
+import LanguageLink from '@factory/design-system/components/LanguageLink.astro';
+import { languages, switchHref, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  route: string;
+}
+
+const { lang, route } = Astro.props;
+const t = useTranslations(lang);
+
+// Like the theme toggle, the button shows what you get when you click it.
+const target = languages.find((l) => l !== lang)!;
+---
+
+<LanguageLink
+  href={switchHref(route, target)}
+  lang={target}
+  label={t('navbar.language_switch')}
+  tooltip
+  flagClass="w-6 h-4"
+  class="p-2 rounded-lg text-white/80 dark:text-text-dark hover:bg-white/10 dark:hover:bg-surface-dark transition-colors text-xs font-semibold uppercase"
+/>

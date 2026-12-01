@@ -1,3 +1,10 @@
+# Builds the site and publishes it on GitHub Pages (Settings → Pages → Source:
+# GitHub Actions). On push to main, by hand, or weekly — the cron keeps the
+# newsletter posts fresh.
+#
+# Still a PREVIEW build (PUBLIC_DEMO=1): noindex on every page, robots
+# `Disallow: /`, no sitemap. When letiziamancini.it points here, drop
+# PUBLIC_DEMO and SITE_ORIGIN (site.config.ts defaults to the real domain).
 name: Deploy to GitHub Pages
 
 on:
@@ -7,8 +14,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Weekly rebuild (Mon 06:00 UTC) so newsletter posts and past-event
-    # filtering stay fresh without manual pushes
+    # Weekly rebuild (Mon 06:00 UTC) so newsletter posts stay fresh without manual pushes
     - cron: '0 6 * * 1'
 
 permissions:
@@ -25,58 +31,51 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      # Version from `packageManager` in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: npm
+          node-version: 24
+          cache: pnpm
 
-      - name: Install dependencies
-        run: npm ci
+      - run: pnpm install --frozen-lockfile
+
+      # Refuses a hand-edited vendor/ (it must come from `pnpm sync letizia` in the factory).
+      - run: pnpm vendor:check
 
       - name: Fetch newsletter posts
-        run: node scripts/fetch-posts.mjs
+        run: pnpm fetch-posts
         continue-on-error: true
 
       - name: Type check
-        run: npx astro check
+        run: pnpm check
 
-      - name: Build Astro site
-        run: npm run build
+      - id: pages
+        uses: actions/configure-pages@v5
 
-      # Serve dist under the GH Pages base path so CSS/assets resolve —
-      # pa11y's contrast checks are meaningless on an unstyled page.
-      - name: Serve built site
-        run: |
-          mkdir -p _site/letizia-website
-          cp -r dist/* _site/letizia-website/
-          python3 -m http.server 8080 --directory _site &
-          sleep 2
+      # base_path is "/<repo>" on github.io, "" on a custom domain.
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          PUBLIC_DEMO: "1"
 
-      # WCAG 2 AA gate over every page in the sitemap, in light AND dark mode
-      # (scripts/pa11y-{light,dark}.json force prefers-color-scheme). Uses the
-      # runner's preinstalled Chrome (skips puppeteer's Chromium download).
+      # WCAG 2 AA gate over every built page, in light AND dark mode. Uses the
+      # runner's preinstalled Chrome (no puppeteer download).
       - name: Accessibility gate (pa11y-ci, light + dark)
         env:
-          PUPPETEER_SKIP_DOWNLOAD: "true"
           PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
-        run: |
-          for scheme in light dark; do
-            npx --yes pa11y-ci \
-              --config "scripts/pa11y-$scheme.json" \
-              --sitemap http://localhost:8080/letizia-website/sitemap-0.xml \
-              --sitemap-find "https://fora00.github.io" \
-              --sitemap-replace "http://localhost:8080"
-          done
+        run: pnpm a11y --base "${{ steps.pages.outputs.base_path }}/"
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: site/dist
 
   deploy:
     if: github.event_name != 'pull_request'
