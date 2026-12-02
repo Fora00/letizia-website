@@ -16,7 +16,8 @@
     "a11y": "node vendor/scripts/a11y.mjs --package letizia --dist site/dist",
     "fetch-posts": "pnpm --filter letizia fetch-posts",
     "vendor:check": "node vendor/scripts/vendor-check.mjs",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "repo:check": "node vendor/scripts/repo-check.mjs"
   },
   "devDependencies": {
     "astro": "^7.4.13",
