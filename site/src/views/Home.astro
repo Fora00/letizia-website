@@ -5,9 +5,10 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import SubstackSignup from '../components/v2/SubstackSignup.astro';
 import { Image, getImage } from 'astro:assets';
 import profileImgSrc from '../assets/images/letizia-mancini-ritratto.webp';
-import heroImgSrc from '../assets/images/allenamento-personalizzato-pesi.jpg';
+// Hero art: Letizia's own drawing of the back muscles, instead of a stock-like photo.
+import heroArtSrc from '../assets/images/brand/anatomia-schiena.jpg';
 
-const heroImg = await getImage({ src: heroImgSrc, format: 'webp', width: 1400, quality: 80 });
+const heroArt = await getImage({ src: heroArtSrc, format: 'webp', width: 760, quality: 60 });
 import { parsePath, useTranslations, localizedHref } from '../i18n/utils';
 
 const { lang } = parsePath(Astro.url.pathname);
@@ -33,37 +34,33 @@ const faqSchema = {
   lang={lang}
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" href={heroImg.src} fetchpriority="high" />
+    <link rel="preload" as="image" href={heroArt.src} fetchpriority="high" />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
 
-  <!-- Hero: same layout/dimensions as v4 but white overlay (non blu) and navy ring on profile -->
+  <!-- Hero: Letizia's back-muscle drawing as the section background, faded into the page on the left -->
   <section
     id="hero-section"
-    class="relative overflow-hidden min-h-[280px] md:min-h-[480px] max-h-[340px] md:max-h-[560px]"
-    style={`background-image: url('${heroImg.src}'); background-size: cover; background-position: right 0%;`}
+    class="relative overflow-hidden bg-page dark:bg-navy-dark min-h-[320px] md:min-h-[480px] transition-colors duration-200"
+    style={`--hero-art: url('${heroArt.src}');`}
   >
-    <!-- Mobile: dark overlay for text legibility -->
-    <div class="absolute inset-0 block md:hidden" style="background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0) 100%);"></div>
-    <!-- Desktop (light): gradient fade left-to-right -->
-    <div class="absolute inset-0 hidden md:block dark:hidden" style="background: linear-gradient(to right, var(--color-page) 20%, transparent 75%);"></div>
-    <!-- Desktop (dark): gradient fade left-to-right -->
-    <div class="absolute inset-0 hidden md:dark:block" style="background: linear-gradient(to right, var(--color-navy-dark) 20%, transparent 75%);"></div>
+    <div class="hero-art absolute inset-0" aria-hidden="true"></div>
+    <div class="hero-fade absolute inset-0" aria-hidden="true"></div>
 
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
       <div class="max-w-xl">
-        <h1 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white md:text-navy dark:text-text-dark mb-4 md:mb-6 leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.45)] md:[text-shadow:none]">
+        <h1 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-navy dark:text-text-dark mb-4 md:mb-6 leading-tight">
           Letizia Mancini
-          <span class="block text-lg md:text-2xl lg:text-3xl font-semibold mt-2 text-white/95 md:text-navy/80 dark:text-text-dark/90">
+          <span class="block text-lg md:text-2xl lg:text-3xl font-semibold mt-2 text-navy/80 dark:text-text-dark/90">
             {t('home.hero.subtitle')}
           </span>
         </h1>
-        <p class="text-base md:text-xl text-white/90 md:text-navy/75 dark:text-text-dark/80 mb-5 md:mb-8 leading-relaxed [text-shadow:0_1px_4px_rgba(0,0,0,0.4)] md:[text-shadow:none]">
+        <p class="text-base md:text-xl text-navy/75 dark:text-text-dark/80 mb-6 md:mb-8 leading-relaxed">
           {t('home.hero.text')}
         </p>
         <a
           href={localizedHref('/contatti', lang)}
-          class="inline-block bg-accent text-navy font-semibold px-8 py-4 rounded-full hover:bg-navy hover:text-white transition-colors"
+          class="inline-block bg-accent text-navy font-semibold px-8 py-4 rounded-full hover:bg-navy hover:text-white dark:hover:bg-text-dark dark:hover:text-navy transition-colors"
         >
           {t('home.hero.cta')}
         </a>
@@ -85,9 +82,32 @@ const faqSchema = {
   </section>
 
   <style is:global>
+    /* Hero art: the drawing is a JPG on white. Light: multiply turns its white into avorio.
+       Dark: the drawing is dimmed and its white tinted navy so the page stays dark. */
+    #hero-section .hero-art {
+      background-image: var(--hero-art);
+      background-repeat: no-repeat;
+      background-color: var(--color-page);
+      background-blend-mode: multiply;
+      background-size: cover;
+      background-position: center 18%;
+    }
+    #hero-section .hero-fade {
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--color-page) 90%, transparent), color-mix(in srgb, var(--color-page) 72%, transparent));
+    }
+    @media (min-width: 768px) {
+      #hero-section .hero-art { background-size: 44% auto; background-position: right 12%; }
+      #hero-section .hero-fade { background: linear-gradient(to right, var(--color-page) 57%, transparent 82%); }
+    }
+    [data-theme="dark"] #hero-section .hero-art { background-color: var(--color-navy-dark); background-blend-mode: luminosity; opacity: 0.55; }
+    [data-theme="dark"] #hero-section .hero-fade {
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--color-navy-dark) 88%, transparent), color-mix(in srgb, var(--color-navy-dark) 70%, transparent));
+    }
+    @media (min-width: 768px) {
+      [data-theme="dark"] #hero-section .hero-fade { background: linear-gradient(to right, var(--color-navy-dark) 57%, transparent 82%); }
+    }
     @media (max-width: 639px) {
       #fixed-profile.profile-hidden { display: none; }
-      #hero-section { background-position: center top !important; }
     }
     #fixed-profile.footer-in-view { display: none; }
   </style>

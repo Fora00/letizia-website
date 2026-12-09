@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import profileImgSrc from '../assets/images/letizia-mancini-ritratto.webp';
-import heroImgSrc from '../assets/images/allenamento-personalizzato-pesi.jpg';
 import aboutImgSrc from '../assets/images/letizia-mancini-chinesiologa-studio.jpg';
 import cosaOffroImgSrc from '../assets/images/personal-training-trento-rovereto.jpg';
 import studioImgSrc from '../assets/images/studio-chinesiologia-allenamento.jpg';
@@ -14,8 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const siteUrl = site?.origin ?? 'https://letiziamancini.it';
   const base = (import.meta.env.BASE_URL as string).replace(/\/$/, '');
 
-  const [hero, profile, about, cosaOffro, studio] = await Promise.all([
-    getImage({ src: heroImgSrc, format: 'webp', width: 1400, quality: 80 }),
+  const [profile, about, cosaOffro, studio] = await Promise.all([
     getImage({ src: profileImgSrc, width: 650, height: 640 }),
     getImage({ src: aboutImgSrc, width: 640, height: 800 }),
     getImage({ src: cosaOffroImgSrc, format: 'webp', width: 1400, quality: 80 }),
@@ -23,7 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
   ]);
 
   const pages: Array<{ path: string; images: Array<{ src: string }> }> = [
-    { path: '/', images: [hero, profile] },
+    { path: '/', images: [profile] },
     { path: '/chi-sono/', images: [about] },
     { path: '/cosa-offro/', images: [cosaOffro] },
     { path: '/contatti/', images: [studio] },

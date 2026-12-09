@@ -19,7 +19,7 @@ export const translations = {
     about: ['Chi sono', 'About me'],
     services: ['Cosa offro', 'What I offer'],
     button_cta: ['Contatti', 'Contact me'],
-    logo_alt: ['Logo LM', 'LM logo'],
+    logo_alt: ['Letizia Mancini', 'Letizia Mancini'],
     menu_open: ['Apri menu', 'Open menu'],
     menu_close: ['Chiudi menu', 'Close menu'],
     theme_dark: ['Tema scuro', 'Dark theme'],

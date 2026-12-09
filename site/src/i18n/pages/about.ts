@@ -36,6 +36,7 @@ export const about = {
       'Letizia Mancini chinesiologa sorridente seduta in palestra',
       'Letizia Mancini, kinesiologist, smiling and sitting in the gym',
     ],
+    signature_alt: ['Firma di Letizia Mancini', "Letizia Mancini's signature"],
   },
   formation: {
     title: ['La mia formazione', 'My training'],

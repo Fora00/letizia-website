@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logoImgSrc from '../../assets/images/logo-lm-dark.png';
+import logoImgSrc from '../../assets/images/brand/uccellino-avorio.webp';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import ThemeToggle from '@factory/common/theme/ThemeToggle.astro';
 import { localizedHref, parsePath, useTranslations } from '../../i18n/utils';
@@ -34,7 +34,7 @@ const isActive = (href: string) => currentPath === (href.replace(/\/$/, '') || `
         <!-- LM Logo -->
         <li class="flex items-center">
           <a href={localizedHref('/', lang)} aria-label={t('navbar.home')} class="block">
-            <Image src={logoImgSrc} alt={t('navbar.logo_alt')} width={200} height={143} class="h-6 w-auto" />
+            <Image src={logoImgSrc} alt={t('navbar.logo_alt')} width={40} height={42} class="h-10 w-auto" />
           </a>
         </li>
         {leftNavItems.map((item) => (
@@ -89,7 +89,7 @@ const isActive = (href: string) => currentPath === (href.replace(/\/$/, '') || `
       <!-- Mobile logo (center) -->
       <div class="md:hidden absolute left-1/2 -translate-x-1/2">
         <a href={localizedHref('/', lang)} aria-label={t('navbar.home')} class="block">
-            <Image src={logoImgSrc} alt={t('navbar.logo_alt')} width={200} height={143} class="h-6 w-auto" />
+            <Image src={logoImgSrc} alt={t('navbar.logo_alt')} width={40} height={42} class="h-10 w-auto" />
           </a>
       </div>
 
