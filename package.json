@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=20.12"
   },
+  "factory": {
+    "stage": "preview"
+  },
   "scripts": {
     "dev": "pnpm --filter letizia dev",
     "build": "pnpm --filter letizia build",
@@ -14,6 +17,8 @@
     "check": "pnpm -r --if-present check",
     "test": "pnpm -r --if-present test",
     "a11y": "node vendor/scripts/a11y.mjs --package letizia --dist site/dist",
+    "responsive": "node vendor/scripts/responsive.mjs --package letizia --dist site/dist --widths 320,360,390 && node vendor/scripts/responsive.mjs --package letizia --dist site/dist --widths 768,1280",
+    "golive": "node vendor/scripts/golive.mjs",
     "fetch-posts": "pnpm --filter letizia fetch-posts",
     "vendor:check": "node vendor/scripts/vendor-check.mjs",
     "prepare": "git config core.hooksPath .githooks || true",

@@ -3,7 +3,7 @@ import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
 import SubstackPosts from '../components/v2/SubstackPosts.astro';
 import SubstackSignup from '../components/v2/SubstackSignup.astro';
-import { parsePath, useTranslations, localizedHref } from '../i18n/utils';
+import { parsePath, useTranslations } from '../i18n/utils';
 
 const { lang } = parsePath(Astro.url.pathname);
 const t = useTranslations(lang);

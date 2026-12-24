@@ -31,7 +31,7 @@ export const ogPages: Record<string, OgPage> = {
   },
   'newsletter': {
     title: 'Newsletter',
-    subtitle: 'Movimento, salute e benessere — ogni settimana',
+    subtitle: 'Movimento, salute e benessere',
   },
   // English pages: slug is the path under the /en/ prefix ('en' = English home)
   'en': {
@@ -56,6 +56,6 @@ export const ogPages: Record<string, OgPage> = {
   },
   'en-newsletter': {
     title: 'Newsletter',
-    subtitle: 'Movement, health and wellbeing — every week',
+    subtitle: 'Movement, health and wellbeing',
   },
 };

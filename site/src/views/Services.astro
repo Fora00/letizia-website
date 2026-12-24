@@ -3,6 +3,9 @@ import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
 import { getImage } from 'astro:assets';
 import cosaOffroImgSrc from '../assets/images/personal-training-trento-rovereto.jpg';
+import { ids } from '@factory/common';
+import { site } from '../site.config';
+import { locations } from '../constants/locations';
 import { parsePath, useTranslations, localizedHref } from '../i18n/utils';
 
 const { lang } = parsePath(Astro.url.pathname);
@@ -28,10 +31,9 @@ const serviceSchema = {
   "inLanguage": lang,
   "name": t('services.schema.name'),
   "serviceType": services.map((s: any) => s.title),
-  "provider": { "@id": `${siteUrl}/#business` },
+  "provider": { "@id": ids.organization(site) },
   "areaServed": [
-    { "@type": "Place", "name": "Trento" },
-    { "@type": "Place", "name": "Rovereto" },
+    ...locations.map((l) => ({ "@type": "Place", "name": l.city })),
     { "@type": "Place", "name": t('services.schema.online') }
   ],
   "hasOfferCatalog": {
@@ -43,7 +45,7 @@ const serviceSchema = {
       offer('offer_8', 370),
       offer('offer_12', 520),
       offer('offer_group'),
-      offer('offer_coach_6', 350),
+      offer('offer_coach_6', 270),
       offer('offer_coach_12', 600),
     ]
   }

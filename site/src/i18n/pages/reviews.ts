@@ -1,10 +1,10 @@
 // reviews page strings. Leaf = ['italiano', 'english'].
 export const reviews = {
   meta: {
-    title: ['Recensioni — Letizia Mancini, Chinesiologa a Trento', 'Reviews — Letizia Mancini, Kinesiologist in Trento'],
+    title: ['Recensioni — Chinesiologa e Personal Trainer a Trento', 'Reviews — Kinesiologist and Personal Trainer in Trento'],
     description: [
-      'Leggi le recensioni di chi ha già scelto i servizi di Letizia Mancini, chinesiologa clinica e personal trainer a Trento e Rovereto.',
-      'Read the reviews of those who have already chosen the services of Letizia Mancini, clinical kinesiologist and personal trainer in Trento and Rovereto.',
+      'Leggi le recensioni di chi ha già scelto i servizi di Letizia Mancini, chinesiologa clinica e personal trainer a Trento, Rovereto e Lavis.',
+      'Read the reviews of those who have already chosen the services of Letizia Mancini, clinical kinesiologist and personal trainer in Trento, Rovereto and Lavis.',
     ],
   },
   header: {
@@ -37,8 +37,8 @@ export const reviews = {
   cta: {
     title: ['Sei la prossima?', 'Could you be next?'],
     text: [
-      "Dai un'occhiata a <a href=\"@/cosa-offro\">i percorsi che offro a Trento, Rovereto e online</a>, oppure vieni a conoscermi con una consulenza.",
-      'Take a look at <a href="@/cosa-offro">the programmes I offer in Trento, Rovereto and online</a>, or come and meet me with a consultation.',
+      "Dai un'occhiata a <a href=\"@/cosa-offro\">i percorsi che offro a Trento, Rovereto, Lavis e online</a>, oppure vieni a conoscermi con una consulenza.",
+      'Take a look at <a href="@/cosa-offro">the programmes I offer in Trento, Rovereto, Lavis and online</a>, or come and meet me with a consultation.',
     ],
     button: ['Prenota una consulenza', 'Book a consultation'],
   },

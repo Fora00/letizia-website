@@ -1,18 +1,18 @@
 // services page strings. Leaf = ['italiano', 'english'].
 export const services = {
   meta: {
-    title: ['Servizi di Chinesiologia e Personal Training a Trento e Rovereto', 'Kinesiology and Personal Training Services in Trento and Rovereto'],
+    title: ['Servizi di Chinesiologia e Personal Training a Trento, Rovereto e Lavis', 'Kinesiology and Personal Training Services in Trento, Rovereto and Lavis'],
     description: [
-      'Percorsi personalizzati a Trento e Rovereto per patologie croniche, DCA e dolore osteo-articolare. Lezioni individuali, piccoli gruppi e coaching online.',
-      'Personalised programmes in Trento and Rovereto for chronic conditions, eating disorders and musculoskeletal pain. One-to-one sessions, small groups and online coaching.',
+      'Percorsi personalizzati a Trento, Rovereto e Lavis per patologie croniche, DCA e dolore osteo-articolare. Lezioni individuali, piccoli gruppi e coaching online.',
+      'Personalised programmes in Trento, Rovereto and Lavis for chronic conditions, eating disorders and musculoskeletal pain. One-to-one sessions, small groups and online coaching.',
     ],
   },
   header: {
     badge: ['Servizi', 'Services'],
     title: ['Cosa offro', 'What I offer'],
     subtitle: [
-      'Chinesiologia clinica e personal training a Trento, Rovereto e online: percorsi per patologie croniche, disturbi alimentari, dolori articolari e forma fisica.',
-      'Clinical kinesiology and personal training in Trento, Rovereto and online: programmes for chronic conditions, eating disorders, joint pain and general fitness.',
+      'Chinesiologia clinica e personal training a Trento, Rovereto, Lavis e online: percorsi per patologie croniche, disturbi alimentari, dolori articolari e forma fisica.',
+      'Clinical kinesiology and personal training in Trento, Rovereto, Lavis and online: programmes for chronic conditions, eating disorders, joint pain and general fitness.',
     ],
   },
   list_title: ['I miei servizi', 'My services'],

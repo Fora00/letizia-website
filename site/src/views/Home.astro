@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
+import PreviewNote from '@factory/design-system/components/PreviewNote.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import SubstackSignup from '../components/v2/SubstackSignup.astro';
 import { Image, getImage } from 'astro:assets';
@@ -58,12 +59,14 @@ const faqSchema = {
         <p class="text-base md:text-xl text-navy/75 dark:text-text-dark/80 mb-6 md:mb-8 leading-relaxed">
           {t('home.hero.text')}
         </p>
+        <PreviewNote note="Letizia, ti convince questo color terracotta? Lo usiamo per pulsanti e dettagli.">
         <a
           href={localizedHref('/contatti', lang)}
           class="inline-block bg-accent text-navy font-semibold px-8 py-4 rounded-full hover:bg-navy hover:text-white dark:hover:bg-text-dark dark:hover:text-navy transition-colors"
         >
           {t('home.hero.cta')}
         </a>
+        </PreviewNote>
       </div>
     </div>
 
@@ -172,7 +175,7 @@ const faqSchema = {
       <p class="text-white/80 mb-4 max-w-xl mx-auto">
         {t('home.cta.text')}
       </p>
-      <p class="text-sm text-white/70 mb-8">{t('home.cta.details')}</p>
+      <p class="text-sm text-white/70 mb-8"><PreviewNote note="Letizia, la consulenza si può fare anche in video? Su Calendly si sceglie solo Trento di persona. E a Rovereto e Lavis?">{t('home.cta.details')}</PreviewNote></p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
           href={localizedHref('/contatti', lang)}

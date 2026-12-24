@@ -1,18 +1,18 @@
 // home page strings. Leaf = ['italiano', 'english'].
 export const home = {
   meta_title: [
-    'Chinesiologa Clinica e Personal Trainer a Trento e Rovereto',
-    'Clinical Kinesiologist and Personal Trainer in Trento and Rovereto',
+    'Chinesiologa Clinica e Personal Trainer a Trento, Rovereto e Lavis',
+    'Clinical Kinesiologist and Personal Trainer in Trento, Rovereto and Lavis',
   ],
   meta_description: [
-    'Letizia Mancini — Chinesiologa clinica e personal trainer a Trento e Rovereto. Percorsi personalizzati per patologie croniche, DCA, dolore articolare. Anche online.',
-    'Letizia Mancini — clinical kinesiologist and personal trainer in Trento and Rovereto, Italy. Tailored programmes for chronic conditions, eating disorders and joint pain. Sessions in English, in person or online.',
+    'Letizia Mancini — Chinesiologa clinica e personal trainer a Trento, Rovereto e Lavis. Percorsi personalizzati per patologie croniche, DCA, dolore articolare. Anche online.',
+    'Letizia Mancini — clinical kinesiologist and personal trainer in Trento, Rovereto and Lavis, Italy. Tailored programmes for chronic conditions, eating disorders and joint pain. Sessions in English, in person or online.',
   ],
   hero: {
-    subtitle: ['Chinesiologa clinica a Trento e Rovereto', 'Clinical kinesiologist in Trento and Rovereto'],
+    subtitle: ['Chinesiologa clinica a Trento, Rovereto e Lavis', 'Clinical kinesiologist in Trento, Rovereto and Lavis'],
     text: [
-      "Specialista dell'esercizio fisico per la salute. Ricevo nei miei studi di Trento e Rovereto e seguo clienti online, con allenamenti cuciti su misura per ogni esigenza.",
-      'Exercise specialist for health. I see clients in my studios in Trento and Rovereto and work with people online, with training tailored to every need.',
+      "Specialista dell'esercizio fisico per la salute. Ricevo nei miei studi di Trento, Rovereto e Lavis e seguo clienti online, con allenamenti cuciti su misura per ogni esigenza.",
+      'Exercise specialist for health. I see clients in my studios in Trento, Rovereto and Lavis and work with people online, with training tailored to every need.',
     ],
     cta: ['Inizia il tuo percorso', 'Start your journey'],
     portrait_alt: ['Ritratto della chinesiologa Letizia Mancini', 'Portrait of clinical kinesiologist Letizia Mancini'],
@@ -20,8 +20,8 @@ export const home = {
   services_section: {
     title: ['Cosa offro', 'What I offer'],
     subtitle: [
-      'Chinesiologia clinica e personal training per patologie croniche, disturbi alimentari, dolori articolari e forma fisica — a Trento, Rovereto e online.',
-      'Clinical kinesiology and personal training for chronic conditions, eating disorders, joint pain and general fitness — in Trento, Rovereto and online.',
+      'Chinesiologia clinica e personal training per patologie croniche, disturbi alimentari, dolori articolari e forma fisica — a Trento, Rovereto, Lavis e online.',
+      'Clinical kinesiology and personal training for chronic conditions, eating disorders, joint pain and general fitness — in Trento, Rovereto, Lavis and online.',
     ],
     all: ['Scopri tutti i servizi →', 'See all services →'],
   },

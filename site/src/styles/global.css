@@ -92,12 +92,13 @@
   }
 }
 
-.fade-in-up {
+/* Hidden only when the head script ran (it sets data-theme): without JS the page stays readable. */
+[data-theme] .fade-in-up {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
-.fade-in-up.visible {
+[data-theme] .fade-in-up.visible {
   opacity: 1;
   transform: translateY(0);
 }

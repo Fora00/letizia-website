@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
+import PreviewNote from '@factory/design-system/components/PreviewNote.astro';
 import { Image } from 'astro:assets';
 import aboutImgSrc from '../assets/images/letizia-mancini-chinesiologa-studio.jpg';
 import firmaBlu from '../assets/images/brand/firma-blu.webp';
@@ -45,8 +46,10 @@ const formation: any[] = t.group('about.formation.items').map((item: any, i: num
         <p set:html={t('about.bio.p3')} />
         <p set:html={t('about.bio.p4')} />
         <!-- Her signature: navy on light, avorio on dark. -->
+        <PreviewNote block class="w-fit" note="Letizia, questa è la firma vecchia: ci mandi la nuova? E anche il file del font che vuoi per i titoli.">
         <Image src={firmaBlu} alt={t('about.bio.signature_alt')} width={220} loading="lazy" class="w-44 h-auto pt-2 dark:hidden" />
         <Image src={firmaAvorio} alt={t('about.bio.signature_alt')} width={220} loading="lazy" class="w-44 h-auto pt-2 hidden dark:block" />
+        </PreviewNote>
       </div>
       <div class="fade-in-up flex justify-center" style="transition-delay: 150ms">
         <Image

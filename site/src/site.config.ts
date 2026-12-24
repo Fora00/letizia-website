@@ -15,7 +15,12 @@ export const site = defineSiteConfig({
   name: "Letizia Mancini",
   siteUrl: origin,
   description:
-    "Letizia Mancini, chinesiologa clinica e personal trainer a Trento e Rovereto, anche online. Contattami per un percorso di allenamento personalizzato.",
+    "Letizia Mancini, chinesiologa clinica e personal trainer a Trento, Rovereto e Lavis, anche online. Contattami per un percorso di allenamento personalizzato.",
+
+  // Same wording as meta.default_description in i18n/translations.ts.
+  descriptions: {
+    en: "Letizia Mancini, clinical kinesiologist and personal trainer in Trento, Rovereto and Lavis, Italy, also online. Get in touch for a personalised training programme.",
+  },
 
   locales: {
     default: "it",
@@ -30,7 +35,7 @@ export const site = defineSiteConfig({
   // Per-page cards come from src/pages/og/[slug].png.ts; this is the fallback.
   defaultImage: {
     src: "/images/og-image.jpg",
-    alt: "Letizia Mancini, chinesiologa clinica e personal trainer a Trento e Rovereto",
+    alt: "Letizia Mancini, chinesiologa clinica e personal trainer a Trento, Rovereto e Lavis",
   },
 
   themeColor: "#000a2d",

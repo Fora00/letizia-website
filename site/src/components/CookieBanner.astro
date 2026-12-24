@@ -18,7 +18,7 @@ const t = useTranslations(lang);
     </p>
     <button
       id="cookie-accept"
-      class="shrink-0 bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-6 py-2.5 rounded-full text-sm hover:opacity-90 transition-opacity"
+      class="shrink-0 bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-6 py-3 rounded-full text-sm hover:opacity-90 transition-opacity"
     >
       {t('cookie.accept')}
     </button>
@@ -27,7 +27,9 @@ const t = useTranslations(lang);
 
 <script>
   const banner = document.getElementById('cookie-banner');
-  if (localStorage.getItem('cookie-ok')) {
+  // Storage can throw (blocked site data): the notice must still close.
+  const seen = () => { try { return localStorage.getItem('cookie-ok'); } catch { return null; } };
+  if (seen()) {
     banner?.remove();
   } else if (banner) {
     // Reserve space so the banner never hides page content or the
@@ -38,7 +40,7 @@ const t = useTranslations(lang);
     pad();
     window.addEventListener('resize', pad);
     document.getElementById('cookie-accept')?.addEventListener('click', () => {
-      localStorage.setItem('cookie-ok', '1');
+      try { localStorage.setItem('cookie-ok', '1'); } catch { /* shown again next time */ }
       window.removeEventListener('resize', pad);
       document.body.style.paddingBottom = '';
       banner.remove();

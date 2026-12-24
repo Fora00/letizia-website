@@ -27,8 +27,11 @@ const t = useTranslations(lang);
     {t('shared.newsletter.text')}
   </p>
 
+  <!-- A plain form: Substack's page opens in a new tab with the email filled in, no JS needed -->
   <form
-    id="substack-form"
+    action={`${substackUrl}/subscribe`}
+    method="get"
+    target="_blank"
     class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
   >
     <label for="substack-email" class="sr-only">{t('shared.newsletter.email')}</label>
@@ -49,10 +52,10 @@ const t = useTranslations(lang);
     </button>
   </form>
 
-  <p class="mt-4 text-xs text-navy/40 dark:text-text-dark/40">{t('shared.newsletter.reassurance')}</p>
+  <p class="mt-4 text-xs text-navy/70 dark:text-text-dark/70">{t('shared.newsletter.reassurance')}</p>
 
   {showPostsLink && (
-    <p class="mt-6 text-sm text-navy/60 dark:text-text-dark/60">
+    <p class="mt-6 text-sm text-navy/70 dark:text-text-dark/70">
       {t('shared.newsletter.curious')}{' '}
       <a href={localizedHref('/newsletter', lang)} class="text-accent-text dark:text-accent-dark font-semibold hover:underline">
         {t('shared.newsletter.latest_link')}
@@ -60,12 +63,3 @@ const t = useTranslations(lang);
     </p>
   )}
 </div>
-
-<script define:vars={{ substackUrl }}>
-  document.getElementById('substack-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const form = e.target;
-    const email = form.elements.namedItem('email').value;
-    window.open(`${substackUrl}/subscribe?email=${encodeURIComponent(email)}`, '_blank', 'noopener,noreferrer');
-  });
-</script>

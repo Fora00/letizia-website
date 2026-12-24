@@ -16,6 +16,13 @@ interface Props {
 const { limit, showAllLink = false } = Astro.props;
 
 const posts = limit == null ? allPosts : allPosts.slice(0, limit);
+
+/** The feed links full-size covers (~2.5 MB for 7 posts): ask Substack's CDN for card-size ones (~30 KB each). */
+const cover = (src: string) =>
+  src.replace(
+    /^https:\/\/substackcdn\.com\/image\/fetch\/.*?\/(https.*)$/,
+    'https://substackcdn.com/image/fetch/w_640,h_360,c_fill,f_auto,q_auto:good,fl_progressive:steep/$1',
+  );
 ---
 
 {posts.length > 0 && (
@@ -31,7 +38,9 @@ const posts = limit == null ? allPosts : allPosts.slice(0, limit);
           {post.image && (
             <div class="aspect-video overflow-hidden bg-sage-light dark:bg-sage-dark">
               <img
-                src={post.image}
+                src={cover(post.image)}
+                width={640}
+                height={360}
                 alt={post.title}
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
@@ -40,7 +49,7 @@ const posts = limit == null ? allPosts : allPosts.slice(0, limit);
           )}
           <div class="flex flex-col flex-1 p-5">
             {post.date && (
-              <p class="text-xs text-navy/40 dark:text-text-dark/40 mb-2">{post.date}{lang !== 'it' && ` · ${t('shared.posts.original_italian')}`}</p>
+              <p class="text-xs text-navy/70 dark:text-text-dark/70 mb-2">{post.date}{lang !== 'it' && ` · ${t('shared.posts.original_italian')}`}</p>
             )}
             <h3 class="font-heading font-semibold text-navy dark:text-text-dark mb-3 leading-snug group-hover:text-accent-text dark:group-hover:text-accent-dark transition-colors">
               {post.title}

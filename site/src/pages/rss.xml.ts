@@ -39,7 +39,7 @@ export const GET: APIRoute = ({ site }) => {
     <title>Letizia Mancini — Newsletter</title>
     <link>${archiveUrl}</link>
     <atom:link href="${selfUrl}" rel="self" type="application/rss+xml"/>
-    <description>Idee, consigli e riflessioni su movimento, salute e benessere, di Letizia Mancini, chinesiologa clinica a Trento e Rovereto.</description>
+    <description>Idee, consigli e riflessioni su movimento, salute e benessere, di Letizia Mancini, chinesiologa clinica a Trento, Rovereto e Lavis.</description>
     <language>it-it</language>
 ${items}
   </channel>

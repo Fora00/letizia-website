@@ -45,8 +45,8 @@ export const translations = {
   },
   meta: {
     default_description: [
-      'Letizia Mancini, chinesiologa clinica e personal trainer a Trento e Rovereto, anche online. Contattami per un percorso di allenamento personalizzato.',
-      'Letizia Mancini, clinical kinesiologist and personal trainer in Trento and Rovereto, Italy, also online. Get in touch for a personalised training programme.',
+      'Letizia Mancini, chinesiologa clinica e personal trainer a Trento, Rovereto e Lavis, anche online. Contattami per un percorso di allenamento personalizzato.',
+      'Letizia Mancini, clinical kinesiologist and personal trainer in Trento, Rovereto and Lavis, Italy, also online. Get in touch for a personalised training programme.',
     ],
     website_description: ['Chinesiologa clinica e personal trainer', 'Clinical kinesiologist and personal trainer'],
     job_title: ['Chinesiologa clinica e Personal Trainer', 'Clinical Kinesiologist and Personal Trainer'],

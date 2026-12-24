@@ -124,7 +124,7 @@ export const GET: APIRoute = async ({ params }) => {
               },
               children: [
                 { type: 'div', props: { children: 'letiziamancini.it' } },
-                { type: 'div', props: { children: 'Trento · Rovereto · Online' } },
+                { type: 'div', props: { children: 'Trento · Rovereto · Lavis · Online' } },
               ],
             },
           },

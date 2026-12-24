@@ -25,3 +25,4 @@ echo "pre-commit: vendor check";  pnpm vendor:check
 echo "pre-commit: astro check";   pnpm check
 echo "pre-commit: build";         pnpm build --silent
 pnpm a11y
+pnpm responsive

@@ -150,7 +150,9 @@ const jsonLd = graph(...withLocalBusiness(baseGraph(site, lang), business), pers
         (entries) => entries.forEach(e => {
           if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
         }),
-        { threshold: 0.1 }
+        // Any visible pixel counts: a ratio never fires on a section taller than ~10 screens
+        // (the reviews on a phone stayed invisible, 2026-12-24).
+        { threshold: 0 }
       );
       document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 

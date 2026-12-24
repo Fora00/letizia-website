@@ -1,12 +1,12 @@
 ---
 import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
-import { Image } from 'astro:assets';
-import studioImgSrc from '../assets/images/studio-chinesiologia-allenamento.jpg';
+import PreviewNote from '@factory/design-system/components/PreviewNote.astro';
 import { social } from '../constants/socials';
 import { locations } from '../constants/locations';
+import { isDemo } from '../lib/path';
 import SubstackSignup from '../components/v2/SubstackSignup.astro';
-import { parsePath, useTranslations, localizedHref } from '../i18n/utils';
+import { parsePath, useTranslations } from '../i18n/utils';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { lang } = parsePath(Astro.url.pathname);
@@ -34,11 +34,12 @@ const t = useTranslations(lang);
   <Section>
     <div class="grid lg:grid-cols-5 gap-12">
       <!-- Contact Form -->
-      <div class="lg:col-span-3">
-        <div class="bg-sage-light dark:bg-surface-dark rounded-2xl p-8 transition-colors duration-200">
-          <h2 class="font-heading font-semibold text-2xl text-navy dark:text-text-dark mb-6">
+      <div class="lg:col-span-3 min-w-0">
+        <div class="bg-sage-light dark:bg-surface-dark rounded-2xl p-5 sm:p-8 transition-colors duration-200">
+          <h2 class="font-heading font-semibold text-2xl text-navy dark:text-text-dark mb-3">
             {t('contact.form.title')}
           </h2>
+          <p class="text-navy/80 dark:text-text-dark/80 mb-6"><PreviewNote note="Letizia, il modulo Tally chiede solo nome, cognome e messaggio. Puoi aggiungere un campo email obbligatorio? Poi togliamo questa frase.">{t('contact.form.reply_hint')}</PreviewNote></p>
           <iframe
             src={`https://tally.so/embed/3yxDLp?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`}
             loading="lazy"
@@ -61,7 +62,7 @@ const t = useTranslations(lang);
       </div>
 
       <!-- Contact Info -->
-      <div class="lg:col-span-2 space-y-6">
+      <div class="lg:col-span-2 min-w-0 space-y-6">
         <!-- Calendly Booking -->
         <a
           href="https://calendly.com/letiziamancini-chinesiologa/prenota_gratis?share_attribution=send_from_calendly_et_card"
@@ -79,7 +80,7 @@ const t = useTranslations(lang);
               <h3 class="font-heading font-semibold text-lg mb-0.5">
                 {t('contact.booking.title')}
               </h3>
-              <p class="text-white/80 dark:text-navy-dark/70 text-sm">
+              <p class="text-sm">
                 {t('contact.booking.text')}
               </p>
             </div>
@@ -101,11 +102,13 @@ const t = useTranslations(lang);
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <div>
+              <div class="min-w-0">
                 <p class="font-medium text-navy dark:text-text-dark text-sm">{t('contact.info.email')}</p>
-                <a href={`mailto:${social.mail}`} class="text-accent-text dark:text-accent-dark hover:underline text-sm">
-                  {social.mail}
+                <PreviewNote note="Letizia, vuoi pubblicare anche un numero di telefono o WhatsApp?">
+                <a href={`mailto:${social.mail}`} class="text-accent-text dark:text-accent-dark hover:underline text-sm wrap-anywhere">
+                  {social.mail.split('@')[0]}<wbr />@{social.mail.split('@')[1]}
                 </a>
+                </PreviewNote>
               </div>
             </li>
             {locations.map((place) => (
@@ -116,12 +119,14 @@ const t = useTranslations(lang);
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
+                <PreviewNote show={place.city === 'Rovereto' && isDemo} block class="flex-1" note="Letizia, il numero civico è 39? Sul sito del Più Club c'è scritto 41.">
                 <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer">
                   <p class="font-medium text-navy dark:text-text-dark text-sm">{place.city}</p>
                   <p class="text-navy/70 dark:text-text-dark/70 text-sm">
                     {place.venue ? `${place.venue}, ` : ''}{place.street} — {t('contact.info.by_appointment')}
                   </p>
                 </a>
+                </PreviewNote>
               </li>
             ))}
             <li class="flex items-start gap-3">
@@ -139,7 +144,7 @@ const t = useTranslations(lang);
           <a
             href={`${base}/letizia-mancini.vcf`}
             download="letizia-mancini.vcf"
-            class="mt-6 inline-flex items-center gap-2 bg-page dark:bg-navy-dark text-accent-text dark:text-accent-dark font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-accent hover:text-navy dark:hover:bg-accent-dark dark:hover:text-navy-dark transition-colors"
+            class="mt-6 inline-flex items-center gap-2 bg-page dark:bg-navy-dark text-accent-text dark:text-accent-dark font-semibold text-sm px-5 py-3 rounded-full hover:bg-accent hover:text-navy dark:hover:bg-accent-dark dark:hover:text-navy-dark transition-colors"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />

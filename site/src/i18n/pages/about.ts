@@ -1,18 +1,18 @@
 // about page strings. Leaf = ['italiano', 'english'].
 export const about = {
   meta: {
-    title: ['Chi sono — Chinesiologa Clinica a Trento e Rovereto', 'About me — Clinical Kinesiologist in Trento and Rovereto'],
+    title: ['Chi sono — Chinesiologa Clinica a Trento, Rovereto e Lavis', 'About me — Clinical Kinesiologist in Trento, Rovereto and Lavis'],
     description: [
-      'Scopri chi è Letizia Mancini: chinesiologa clinica e personal trainer specializzata in Attività Fisica Adattata, con studio a Trento e Rovereto.',
-      'Meet Letizia Mancini: clinical kinesiologist and personal trainer specialising in Adapted Physical Activity, with studios in Trento and Rovereto.',
+      'Scopri chi è Letizia Mancini: chinesiologa clinica e personal trainer specializzata in Attività Fisica Adattata, con studio a Trento, Rovereto e Lavis.',
+      'Meet Letizia Mancini: clinical kinesiologist and personal trainer specialising in Adapted Physical Activity, with studios in Trento, Rovereto and Lavis.',
     ],
   },
   header: {
     badge: ['Chi sono', 'About me'],
     title: ['Chi è Letizia Mancini', 'Who is Letizia Mancini'],
     subtitle: [
-      "Chinesiologa AMPA e specialista dell'esercizio fisico per la salute, a Trento e Rovereto.",
-      'APA kinesiologist and exercise-for-health specialist, in Trento and Rovereto.',
+      "Chinesiologa AMPA e specialista dell'esercizio fisico per la salute, a Trento, Rovereto e Lavis.",
+      'APA kinesiologist and exercise-for-health specialist, in Trento, Rovereto and Lavis.',
     ],
   },
   bio: {
