@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import profileImgSrc from '../assets/images/letizia-mancini-ritratto.webp';
 import aboutImgSrc from '../assets/images/letizia-mancini-chinesiologa-studio.jpg';
-import cosaOffroImgSrc from '../assets/images/personal-training-trento-rovereto.jpg';
+import stepsImgSrc from '../assets/images/studio-chinesiologia-allenamento.jpg';
 
 // Google Images sitemap: the studio/training photos aren't discoverable from
 // sitemap-index.xml, so we list them per page here (referenced from robots.txt
@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
   const [profile, about, cosaOffro] = await Promise.all([
     getImage({ src: profileImgSrc, width: 650, height: 640 }),
     getImage({ src: aboutImgSrc, width: 640, height: 800 }),
-    getImage({ src: cosaOffroImgSrc, format: 'webp', width: 1400, quality: 80 }),
+    getImage({ src: stepsImgSrc, width: 560, height: 560, quality: 60 }),
   ]);
 
   const pages: Array<{ path: string; images: Array<{ src: string }> }> = [

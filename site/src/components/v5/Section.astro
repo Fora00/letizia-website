@@ -5,6 +5,8 @@ interface Props {
   centered?: boolean;
   bgColor?: 'white' | 'sage-light' | 'navy';
   animate?: boolean;
+  /** Same ground as the section above: no second gap on top. */
+  joined?: boolean;
   class?: string;
   style?: string;
   id?: string;
@@ -16,6 +18,7 @@ const {
   centered = false,
   bgColor = 'white',
   animate = true,
+  joined = false,
   class: className,
   style,
   id,
@@ -24,18 +27,19 @@ const {
 const bgClasses = {
   'white': 'bg-page dark:bg-navy-dark',
   'sage-light': 'bg-sage-light dark:bg-surface-dark',
-  'navy': 'bg-navy dark:bg-navy text-white',
+  'navy': 'bg-navy dark:bg-sage-dark text-white',
 };
 ---
 
 <section
   id={id}
-  class:list={["py-8 transition-colors duration-200", bgClasses[bgColor], animate && "fade-in-up", className]}
+  class:list={[// One rhythm for every section and one left edge; only a closing call is centred.
+    joined ? "pb-14 md:pb-20" : "py-14 md:py-20", "transition-colors duration-200", bgClasses[bgColor], animate && "fade-in-up", className]}
   style={style}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     {(title || subtitle) && (
-      <div class:list={["mb-12", centered && "text-center"]}>
+      <div class:list={["mb-8 md:mb-10", centered && "text-center"]}>
         {title && (
           <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">
             {title}

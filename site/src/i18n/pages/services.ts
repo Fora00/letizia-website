@@ -66,6 +66,7 @@ export const services = {
       iconPath: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
     },
   ],
+  steps_photo_alt: ['Letizia Mancini durante un esercizio sul tappetino', 'Letizia Mancini during an exercise on the mat'],
   formats_title: ['Come lavoro', 'How I work'],
   formats_subtitle: ['Scegli il formato più adatto al tuo stile di vita.', 'Choose the format that best suits your lifestyle.'],
   formats: [

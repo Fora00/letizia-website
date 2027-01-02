@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/LayoutV5.astro';
 import Section from '../components/v5/Section.astro';
-import { getImage } from 'astro:assets';
-import cosaOffroImgSrc from '../assets/images/personal-training-trento-rovereto.jpg';
+import { Image } from 'astro:assets';
+import stepsImgSrc from '../assets/images/studio-chinesiologia-allenamento.jpg';
 import { ids } from '@factory/common';
 import { site } from '../site.config';
 import { locations } from '../constants/locations';
@@ -10,7 +10,6 @@ import { parsePath, useTranslations, localizedHref } from '../i18n/utils';
 
 const { lang } = parsePath(Astro.url.pathname);
 const t = useTranslations(lang);
-const cosaOffroImg = await getImage({ src: cosaOffroImgSrc, format: 'webp', width: 1400, quality: 80 });
 const siteUrl = Astro.site?.origin || "https://letiziamancini.it";
 
 const services: any[] = t.group('services.list');
@@ -86,21 +85,11 @@ const serviceSchema = {
     </div>
   </Section>
 
-  <!-- Formati — su sfondo immagine -->
-  <Section
-    centered
-    class="relative overflow-hidden"
-    style={`background-image: url('${cosaOffroImg.src}'); background-size: cover; background-position: center 30%;`}
-  >
-    <div class="absolute inset-0 bg-navy/75 -z-0"></div>
-    <div class="relative z-10">
-      <div class="mb-10 text-center">
-        <h2 class="font-heading font-bold text-3xl md:text-4xl text-white mb-3">{t('services.formats_title')}</h2>
-        <p class="text-white/70 text-lg max-w-xl mx-auto">{t('services.formats_subtitle')}</p>
-      </div>
+  <!-- Formati: a flat navy band -->
+  <Section bgColor="navy" title={t('services.formats_title')} subtitle={t('services.formats_subtitle')}>
       <div class="grid md:grid-cols-3 gap-6">
         {formats.map((format, i) => (
-          <article class="fade-in-up bg-white/95 dark:bg-navy-dark/90 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-200 border border-white/20 flex flex-col backdrop-blur-sm" style={`transition-delay: ${i * 100}ms`}>
+          <article class="fade-in-up bg-page dark:bg-navy-dark text-navy dark:text-text-dark rounded-2xl p-6 lg:p-8 flex flex-col" style={`transition-delay: ${i * 100}ms`}>
             <div class="flex items-start gap-4 mb-4">
               <div class="w-14 h-14 bg-sage-light dark:bg-surface-dark rounded-xl flex items-center justify-center shrink-0">
                 <svg class="w-7 h-7 text-accent-text dark:text-accent-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -131,15 +120,11 @@ const serviceSchema = {
           </article>
         ))}
       </div>
-    </div>
   </Section>
 
   <!-- Sei nel posto giusto se... -->
-  <Section bgColor="sage-light">
+  <Section bgColor="sage-light" title={t('services.targets_title')}>
     <div class="max-w-2xl">
-      <h2 class="font-heading font-bold text-3xl text-navy dark:text-text-dark mb-10">
-        {t('services.targets_title')}
-      </h2>
       <ul class="space-y-7">
         {targets.map((target, i) => (
           <li class="fade-in-up flex items-start gap-5" style={`transition-delay: ${i * 100}ms`}>
@@ -157,11 +142,8 @@ const serviceSchema = {
   </Section>
 
   <!-- Come iniziare -->
-  <Section>
-    <div class="max-w-2xl">
-      <h2 class="font-heading font-bold text-3xl text-navy dark:text-text-dark mb-8">
-        {t('services.steps_title')}
-      </h2>
+  <Section title={t('services.steps_title')}>
+    <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-12">
       <ol>
         <li class="flex gap-4">
           <div class="flex flex-col items-center">
@@ -199,6 +181,17 @@ const serviceSchema = {
           </div>
         </li>
       </ol>
+      <Image
+        src={stepsImgSrc}
+        alt={t('services.steps_photo_alt')}
+        width={560}
+        height={560}
+        widths={[360, 560, 840]}
+        sizes="(min-width: 768px) 33rem, 92vw"
+        quality={60}
+        loading="lazy"
+        class="w-full h-auto rounded-2xl"
+      />
     </div>
   </Section>
 </Layout>

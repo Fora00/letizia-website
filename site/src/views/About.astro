@@ -65,11 +65,11 @@ const formation: any[] = t.group('about.formation.items').map((item: any, i: num
   </Section>
 
   <!-- Formazione -->
-  <Section bgColor="sage-light" title={t('about.formation.title')} centered>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+  <Section bgColor="sage-light" title={t('about.formation.title')}>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {formation.map((item: any, i: number) => (
-        <div class="fade-in-up bg-page dark:bg-navy-dark rounded-xl p-6 text-center transition-colors duration-200 flex flex-col" style={`transition-delay: ${i * 80}ms`}>
-          <Image src={item.icon} alt="" width={80} height={80} loading="lazy" class="w-20 h-20 mx-auto mb-4" />
+        <div class="fade-in-up bg-page dark:bg-navy-dark rounded-xl p-6 transition-colors duration-200 flex flex-col" style={`transition-delay: ${i * 80}ms`}>
+          <Image src={item.icon} alt="" width={80} height={80} loading="lazy" class="w-20 h-20 mb-4" />
           <div class="flex-1">
             <h3 class="font-heading font-semibold text-navy dark:text-text-dark mb-2">{item.title}</h3>
           </div>
@@ -81,11 +81,8 @@ const formation: any[] = t.group('about.formation.items').map((item: any, i: num
   </Section>
 
   <!-- Approccio -->
-  <Section>
-    <div class="max-w-2xl mx-auto text-center">
-      <h2 class="font-heading font-bold text-3xl text-navy dark:text-text-dark mb-6">
-        {t('about.approach.title')}
-      </h2>
+  <Section title={t('about.approach.title')}>
+    <div class="max-w-2xl">
       <p class="text-navy/80 dark:text-text-dark/80 leading-relaxed">{t('about.approach.p1')}</p>
       <p class="text-navy/80 dark:text-text-dark/80 leading-relaxed mt-4" set:html={t.html('about.approach.p2')} />
     </div>
@@ -94,7 +91,7 @@ const formation: any[] = t.group('about.formation.items').map((item: any, i: num
   <!-- CTA finale -->
   <Section bgColor="sage-light" centered>
     <div class="max-w-xl mx-auto text-center">
-      <h2 class="font-heading font-bold text-3xl text-navy dark:text-text-dark mb-4">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-navy dark:text-text-dark mb-4">
         {t('about.cta.title')}
       </h2>
       <p class="text-navy/80 dark:text-text-dark/80 mb-8 leading-relaxed">

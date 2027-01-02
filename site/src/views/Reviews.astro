@@ -82,7 +82,7 @@ const reviews = reviewsData as { author: string; rating: number; text: string; d
     </div>
     <p id="review-empty" class="text-center text-navy/60 dark:text-text-dark/60 py-8" hidden>{t('reviews.filters.empty')}</p>
 
-    <p class="text-center mt-8 text-sm text-navy/60 dark:text-text-dark/60">
+    <p class="mt-8 text-sm text-navy/60 dark:text-text-dark/60">
       {t('reviews.google_note')}
       <a href={social.maps} target="_blank" rel="noopener noreferrer" class="text-accent-text dark:text-accent-dark font-semibold hover:underline">
         {t('reviews.google_link')}
@@ -149,7 +149,7 @@ const reviews = reviewsData as { author: string; rating: number; text: string; d
   <!-- CTA finale -->
   <Section bgColor="sage-light" centered>
     <div class="max-w-xl mx-auto text-center">
-      <h2 class="font-heading font-bold text-3xl text-navy dark:text-text-dark mb-4">
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-navy dark:text-text-dark mb-4">
         {t('reviews.cta.title')}
       </h2>
       <p class="text-navy/80 dark:text-text-dark/80 mb-8 leading-relaxed">

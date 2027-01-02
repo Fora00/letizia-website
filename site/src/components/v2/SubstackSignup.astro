@@ -3,8 +3,10 @@ const substackUrl = "https://tadamove.substack.com";
 
 interface Props {
   showPostsLink?: boolean;
+  /** In the middle of a page: words left, form right. Without, centred: it is the page's closing call. */
+  beside?: boolean;
 }
-const { showPostsLink = false } = Astro.props;
+const { showPostsLink = false, beside = false } = Astro.props;
 
 import { parsePath, useTranslations, localizedHref } from '../../i18n/utils';
 
@@ -12,27 +14,30 @@ const { lang } = parsePath(Astro.url.pathname);
 const t = useTranslations(lang);
 ---
 
-<div class="max-w-xl mx-auto text-center">
-  <div class="inline-flex items-center gap-2 bg-sage/30 dark:bg-sage-dark/60 text-accent-text dark:text-accent-dark text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
+<div class={beside ? "grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12" : "max-w-xl mx-auto text-center"}>
+  <div>
+  <div class:list={["inline-flex items-center gap-2 text-accent-text dark:text-accent-dark text-sm font-semibold px-4 py-1.5 rounded-full mb-6", beside ? "bg-page dark:bg-navy-dark" : "bg-sage/30 dark:bg-sage-dark/60"]}>
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
     </svg>
     {t('shared.newsletter.badge')}
   </div>
 
-  <h2 class="font-heading font-bold text-2xl md:text-3xl text-navy dark:text-text-dark mb-4">
+  <h2 class="font-heading font-bold text-3xl md:text-4xl text-navy dark:text-text-dark mb-4">
     {t('shared.newsletter.title')}
   </h2>
-  <p class="text-navy/70 dark:text-text-dark/70 mb-8 leading-relaxed">
+  <p class="text-navy/70 dark:text-text-dark/70 leading-relaxed">
     {t('shared.newsletter.text')}
   </p>
+  </div>
 
+  <div class:list={[!beside && "mt-8"]}>
   <!-- A plain form: Substack's page opens in a new tab with the email filled in, no JS needed -->
   <form
     action={`${substackUrl}/subscribe`}
     method="get"
     target="_blank"
-    class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+    class:list={["flex flex-col sm:flex-row gap-3", beside ? "max-w-xl" : "max-w-md mx-auto"]}
   >
     <label for="substack-email" class="sr-only">{t('shared.newsletter.email')}</label>
     <input
@@ -41,11 +46,11 @@ const t = useTranslations(lang);
       name="email"
       required
       placeholder={t('shared.newsletter.email')}
-      class="flex-1 px-5 py-3 rounded-full border border-sage dark:border-sage-dark bg-page dark:bg-surface-dark text-navy dark:text-text-dark placeholder-navy/40 dark:placeholder-text-dark/40 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accent-dark"
+      class="flex-1 min-w-0 px-5 py-3 rounded-full border border-sage dark:border-sage-dark bg-page dark:bg-surface-dark text-navy dark:text-text-dark placeholder-navy/40 dark:placeholder-text-dark/40 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accent-dark"
     />
     <button
       type="submit"
-      class="bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-7 py-3 rounded-full hover:opacity-90 transition-opacity whitespace-nowrap"
+      class="bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-7 py-3 rounded-full hover:opacity-90 transition-opacity sm:whitespace-nowrap"
     >
       {t('shared.newsletter.button')}
       <span class="sr-only">{t('shared.newsletter.new_window')}</span>
@@ -62,4 +67,5 @@ const t = useTranslations(lang);
       </a>
     </p>
   )}
+</div>
 </div>

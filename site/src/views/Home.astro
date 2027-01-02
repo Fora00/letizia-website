@@ -69,19 +69,6 @@ const faqSchema = {
         </PreviewNote>
       </div>
     </div>
-
-    <!-- Fixed profile "patatellina" with navy ring — hidden on mobile -->
-    <div id="fixed-profile" class="fixed bottom-0 right-0 z-50 pointer-events-none">
-      <a href={localizedHref('/chi-sono', lang)} class="block group pointer-events-auto">
-        <Image
-          src={profileImgSrc}
-          alt={t('home.hero.portrait_alt')}
-          width={650}
-          height={640}
-          class="h-48 sm:h-64 md:h-80 w-auto object-cover rounded-t-2xl transition-transform group-hover:scale-105 origin-bottom"
-        />
-      </a>
-    </div>
   </section>
 
   <style is:global>
@@ -92,11 +79,12 @@ const faqSchema = {
       background-repeat: no-repeat;
       background-color: var(--color-page);
       background-blend-mode: multiply;
-      background-size: cover;
-      background-position: center 18%;
+      background-size: auto 118%;
+      background-position: right -5.5rem top 30%;
     }
+    /* Phones: the drawing stays at the right edge and fades out under the words. */
     #hero-section .hero-fade {
-      background: linear-gradient(to bottom, color-mix(in srgb, var(--color-page) 90%, transparent), color-mix(in srgb, var(--color-page) 72%, transparent));
+      background: linear-gradient(to right, var(--color-page) 48%, color-mix(in srgb, var(--color-page) 70%, transparent));
     }
     @media (min-width: 768px) {
       #hero-section .hero-art { background-size: 44% auto; background-position: right 12%; }
@@ -104,43 +92,32 @@ const faqSchema = {
     }
     [data-theme="dark"] #hero-section .hero-art { background-color: var(--color-navy-dark); background-blend-mode: luminosity; opacity: 0.55; }
     [data-theme="dark"] #hero-section .hero-fade {
-      background: linear-gradient(to bottom, color-mix(in srgb, var(--color-navy-dark) 88%, transparent), color-mix(in srgb, var(--color-navy-dark) 70%, transparent));
+      background: linear-gradient(to right, var(--color-navy-dark) 48%, color-mix(in srgb, var(--color-navy-dark) 62%, transparent));
     }
     @media (min-width: 768px) {
       [data-theme="dark"] #hero-section .hero-fade { background: linear-gradient(to right, var(--color-navy-dark) 57%, transparent 82%); }
     }
-    @media (max-width: 639px) {
-      #fixed-profile.profile-hidden { display: none; }
-    }
-    #fixed-profile.footer-in-view { display: none; }
   </style>
 
-  <script>
-    const hero = document.getElementById('hero-section');
-    const fixed = document.getElementById('fixed-profile');
-    const footer = document.querySelector('footer');
-
-    if (hero && fixed) {
-      const heroObserver = new IntersectionObserver(
-        ([entry]) => { fixed.classList.toggle('profile-hidden', !entry.isIntersecting); },
-        { threshold: 0 }
-      );
-      heroObserver.observe(hero);
-    }
-
-    if (footer && fixed) {
-      const footerObserver = new IntersectionObserver(
-        ([entry]) => { fixed.classList.toggle('footer-in-view', entry.isIntersecting); },
-        { threshold: 0 }
-      );
-      footerObserver.observe(footer);
-    }
-  </script>
-
-
-
   <!-- Aree di intervento -->
-  <Section bgColor="white" title={t('home.services_section.title')} subtitle={t('home.services_section.subtitle')} centered>
+  <Section bgColor="white">
+    <!-- Her portrait stands on the first row of cards, beside the title. -->
+    <div class="flex items-end justify-between gap-3 md:gap-10">
+      <div class="pb-8 md:pb-10">
+        <h2 class="font-heading font-bold text-3xl md:text-4xl mb-4">{t('home.services_section.title')}</h2>
+        <p class="md:text-lg opacity-80 max-w-2xl">{t('home.services_section.subtitle')}</p>
+      </div>
+      <a href={localizedHref('/chi-sono', lang)} class="shrink-0">
+        <Image
+          src={profileImgSrc}
+          alt={t('home.hero.portrait_alt')}
+          width={650}
+          height={640}
+          loading="lazy"
+          class="h-40 sm:h-56 md:h-72 w-auto"
+        />
+      </a>
+    </div>
     <div class="grid md:grid-cols-2 gap-6">
       {services.map((service: any, i: number) => (
         <a href={service.href} class="fade-in-up group block bg-sage-light dark:bg-surface-dark rounded-2xl p-6 hover:shadow-md transition-all duration-200" style={`transition-delay: ${i * 100}ms`}>
@@ -159,7 +136,7 @@ const faqSchema = {
         </a>
       ))}
     </div>
-    <div class="text-center mt-8">
+    <div class="mt-8">
       <a href={localizedHref('/cosa-offro', lang)} class="text-accent-text dark:text-accent-dark font-semibold hover:underline">
         {t('home.services_section.all')}
       </a>
@@ -167,7 +144,7 @@ const faqSchema = {
   </Section>
 
   <!-- CTA -->
-  <Section centered>
+  <Section joined>
     <div class="bg-navy text-white rounded-3xl p-8 md:p-12 text-center">
       <h2 class="font-heading font-bold text-2xl md:text-3xl mb-2">
         {t('home.cta.title')}
@@ -191,12 +168,12 @@ const faqSchema = {
   </Section>
 
   <!-- Newsletter signup -->
-  <Section bgColor="sage-light" centered>
-    <SubstackSignup showPostsLink={true} />
+  <Section bgColor="sage-light">
+    <SubstackSignup showPostsLink={true} beside />
   </Section>
 
   <!-- FAQ -->
-  <Section title={t('home.faq_title')} centered>
+  <Section title={t('home.faq_title')}>
     <FaqAccordion faqs={faqs} />
   </Section>
 </Layout>

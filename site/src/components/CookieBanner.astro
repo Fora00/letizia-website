@@ -11,14 +11,14 @@ const t = useTranslations(lang);
   role="dialog"
   aria-label={t('cookie.aria_label')}
 >
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center gap-4">
-    <p class="flex-1 text-sm text-white/80 leading-relaxed">
-      {t('cookie.text')}
-      <a href={localizedHref('/privacy', lang)} class="underline opacity-70 hover:opacity-100 ml-1">{t('cookie.privacy_link')}</a>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-4">
+    <p class="flex-1 text-xs sm:text-sm text-white/80 leading-snug">
+      {t('cookie.text')}{' '}
+      <a href={localizedHref('/privacy', lang)} class="underline hover:opacity-80 whitespace-nowrap">{t('cookie.privacy_link')}</a>
     </p>
     <button
       id="cookie-accept"
-      class="shrink-0 bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-6 py-3 rounded-full text-sm hover:opacity-90 transition-opacity"
+      class="shrink-0 bg-accent dark:bg-accent-dark text-navy dark:text-navy font-semibold px-4 sm:px-6 min-h-11 rounded-full text-sm hover:opacity-90 transition-opacity"
     >
       {t('cookie.accept')}
     </button>
@@ -32,17 +32,18 @@ const t = useTranslations(lang);
   if (seen()) {
     banner?.remove();
   } else if (banner) {
-    // Reserve space so the banner never hides page content or the
-    // back-to-top button on small viewports
+    // Room under the footer's last line while the notice is open. Inside the footer, so the
+    // strip has the footer's colour; `padding` (not the body's) keeps it from looking empty.
+    const footer = document.querySelector<HTMLElement>('body > footer');
     const pad = () => {
-      document.body.style.paddingBottom = `${banner.offsetHeight}px`;
+      if (footer) footer.style.paddingBottom = `${banner.offsetHeight + 48}px`;
     };
     pad();
     window.addEventListener('resize', pad);
     document.getElementById('cookie-accept')?.addEventListener('click', () => {
       try { localStorage.setItem('cookie-ok', '1'); } catch { /* shown again next time */ }
       window.removeEventListener('resize', pad);
-      document.body.style.paddingBottom = '';
+      if (footer) footer.style.paddingBottom = '';
       banner.remove();
     });
   }

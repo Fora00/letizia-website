@@ -37,8 +37,8 @@ export const translations = {
   cookie: {
     aria_label: ['Informativa cookie', 'Cookie notice'],
     text: [
-      'Questo sito non usa cookie di profilazione: salva solo preferenze tecniche (come il tema) sul tuo dispositivo. I servizi di terze parti (Calendly, Tally, Substack) potrebbero impostare cookie propri quando interagisci con loro.',
-      'This site does not use profiling cookies: it only stores technical preferences (such as the theme) on your device. Third-party services (Calendly, Tally, Substack) may set their own cookies when you interact with them.',
+      'Nessun cookie di profilazione, solo preferenze tecniche. Calendly, Tally e Substack possono usare i loro.',
+      'No profiling cookies, only technical preferences. Calendly, Tally and Substack may set their own.',
     ],
     privacy_link: ['Informativa completa', 'Full privacy notice'],
     accept: ['Ho capito', 'Got it'],
